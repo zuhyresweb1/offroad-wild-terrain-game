@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play Offroad Wild Terrain – Zuhyre's One | Online 4x4 Game</title>
+<meta name="description" content="Play OFFROAD WILD TERRAIN – ZUHYRE'S ONE, a browser-based 4x4 offroad game. Explore mountain trails, cross muddy rivers and take on wilderness contracts.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0f120f">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Add the canonical URL after the public URL of this page is confirmed. -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OFFROAD : WILD TERRAIN – ZUHYRE'S ONE">
+<meta property="og:title" content="Play Offroad Wild Terrain – Zuhyre's One">
+<meta property="og:description" content="Explore mountain trails, cross muddy rivers and take on wilderness contracts in this browser-based 4x4 offroad driving game.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Play Offroad Wild Terrain – Zuhyre's One">
+<meta name="twitter:description" content="Explore mountain trails, cross muddy rivers and take on wilderness contracts in this browser-based 4x4 offroad driving game.">
+<!-- Add absolute og:image and twitter:image URLs when a public social image and page domain are confirmed. -->
+
+<link rel="preload" as="image" href="images/hero-highland-pass-offroad-gameplay.jpg" fetchpriority="high">
+
+<script type="application/ld+json" id="ld-game">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "OFFROAD : WILD TERRAIN – ZUHYRE'S ONE",
+  "alternateName": ["Offroad Wild", "Offroad Wild Terrain"],
+  "description": "A 3D open-world 4x4 offroad driving game with custom suspension physics, mountain terrain, selectable 2H/4H/4L drive modes, cockpit and chase cameras, and mission-based wilderness contracts.",
+  "genre": ["Driving", "Simulation", "Adventure"],
+  "gamePlatform": "Web browser",
+  "applicationCategory": "Game",
+  "operatingSystem": "Any (modern web browser)",
+  "playMode": "SinglePlayer",
+  "inLanguage": "en"
+}
+</script>
+
+<script type="application/ld+json" id="ld-website">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "OFFROAD : WILD TERRAIN – ZUHYRE'S ONE",
+  "description": "Game page for a browser-based 3D 4x4 offroad driving game with mountain terrain, vehicle handling and wilderness contracts.",
+  "inLanguage": "en"
+}
+</script>
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0d100d; --bg-2:#141813; --panel:#181d16; --line:rgba(255,255,255,.09);
+  --forest:#1f2d1f; --olive:#6f7a45; --lime:#a9c95c; --lime-d:#8fb043;
+  --brown:#6b4a2f; --orange:#e0782b;
+  --text:#eef0ea; --muted:#a9afa2;
+  --head:"Bahnschrift","DIN Alternate","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --nav-h:72px; --max:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.02em;line-height:1.05;margin:0}
+p{margin:0}
+.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--lime);color:#10150a;padding:.7rem 1rem;z-index:200}
+.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.85rem 1.6rem;font:700 .95rem/1 var(--head);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;border-radius:2px;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,color .2s}
+.btn-primary{background:var(--lime);color:#10150a}
+.btn-primary:hover{background:#bddc72;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.28);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn-lg{min-height:60px;padding:1.1rem 2.2rem;font-size:1.05rem}
+
+/* ============ NAV ============ */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);display:flex;align-items:center;transition:height .3s,background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.nav.scrolled{--nav-h:60px;height:60px;background:rgba(13,16,13,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo{font:800 1.2rem/1 var(--head);letter-spacing:.08em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.logo span{color:var(--lime)}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+.nav ul a{font:600 .82rem/1 var(--head);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:.5rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav ul a:hover,.nav ul a.active{color:var(--text);border-color:var(--lime)}
+.burger{display:none;width:48px;height:48px;background:none;border:0;cursor:pointer;position:relative;color:var(--text)}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .3s,opacity .2s,top .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:30px}
+.burger[aria-expanded="true"] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:23px;transform:rotate(-45deg)}
+.nav-cta{padding:.7rem 1.2rem;min-height:44px;font-size:.82rem}
+
+/* ============ IMAGE SLOTS ============ */
+/* A figure whose screenshot file is missing falls back to a terrain-toned panel instead of a broken image. */
+.slot{position:relative;overflow:hidden;background:
+  radial-gradient(120% 90% at 20% 10%,rgba(111,122,69,.35),transparent 60%),
+  radial-gradient(100% 80% at 90% 100%,rgba(107,74,47,.4),transparent 55%),
+  linear-gradient(160deg,#1c261b,#0f130f)}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot.is-empty::after{content:"";position:absolute;inset:0;opacity:.18;background:repeating-radial-gradient(circle at 30% 70%,transparent 0 22px,rgba(255,255,255,.5) 22px 23px)}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:calc(var(--nav-h) + 3rem) 0 4.5rem;isolation:isolate}
+.hero .slot{position:absolute;inset:0;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(9,12,9,.92) 0%,rgba(9,12,9,.55) 55%,rgba(9,12,9,.25) 100%),
+  linear-gradient(0deg,var(--bg) 0%,transparent 40%),linear-gradient(180deg,rgba(9,12,9,.7),transparent 30%)}
+.eyebrow{font:700 .85rem/1 var(--head);letter-spacing:.32em;text-transform:uppercase;color:var(--lime)}
+.hero h1{font-size:clamp(2.8rem,9vw,7rem);font-weight:800;margin:1.1rem 0 .2rem}
+.hero h1 small{display:block;font-size:.4em;letter-spacing:.14em;color:var(--lime);margin-top:.5rem}
+.hero .tag{font:700 clamp(1.15rem,2.6vw,1.7rem)/1.2 var(--head);letter-spacing:.1em;text-transform:uppercase;margin:1.8rem 0 .9rem}
+.hero .lead{max-width:40rem;color:#d4d8cd}
+.cta-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+.scroll-hint{position:absolute;bottom:1.4rem;left:50%;translate:-50% 0;color:var(--muted);font:600 .7rem/1 var(--head);letter-spacing:.3em;text-transform:uppercase;text-decoration:none}
+
+/* ============ SECTIONS ============ */
+section{padding:clamp(4.5rem,10vw,8rem) 0}
+.kicker{font:700 .8rem/1 var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+.kicker::before{content:"";width:2.2rem;height:2px;background:var(--orange)}
+.h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800}
+.sec-head{max-width:46rem;margin-bottom:3rem}
+.sec-head p{color:var(--muted);margin-top:1.1rem}
+
+/* About */
+.about{background:var(--bg-2)}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.about .slot{aspect-ratio:16/10;border:1px solid var(--line);box-shadow:0 30px 70px -30px #000}
+.about-copy p{color:#c9cec1;margin-top:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem;padding:0;list-style:none}
+.chips li{font:600 .78rem/1 var(--head);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:.6rem .85rem;color:var(--muted)}
+
+/* Features */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.feat{padding:2rem 1.6rem 2.2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}
+.feat:hover{background:linear-gradient(180deg,rgba(111,122,69,.14),transparent)}
+.feat .i{width:2rem;height:2rem;color:var(--lime);margin-bottom:1.3rem}
+.feat h3{font-size:1.2rem;margin-bottom:.7rem}
+.feat p{color:var(--muted);font-size:.97rem;line-height:1.6}
+
+/* Gameplay gallery */
+.gameplay{background:var(--bg-2)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(150px,19vw,250px);gap:.9rem}
+.shot{margin:0;position:relative}
+.shot:first-child{grid-column:span 2;grid-row:span 2}
+.shot:nth-child(4){grid-column:span 2}
+.shot .slot{position:absolute;inset:0}
+.shot button{all:unset;position:absolute;inset:0;cursor:zoom-in;z-index:2}
+.shot button:focus-visible{outline:2px solid var(--lime);outline-offset:-4px}
+.shot.is-empty button{cursor:default;pointer-events:none}
+.shot img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.05)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:2.5rem 1rem .9rem;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);font:600 .75rem/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.shot:hover figcaption,.shot:focus-within figcaption{opacity:1;transform:none}
+
+/* Lightbox */
+dialog.lb{border:0;padding:0;background:rgba(5,7,5,.95);color:var(--text);width:100vw;height:100vh;max-width:none;max-height:none}
+dialog.lb::backdrop{background:rgba(0,0,0,.85)}
+.lb-inner{height:100%;display:grid;grid-template-rows:1fr auto;padding:1rem}
+.lb img{margin:auto;max-height:calc(100vh - 7rem);max-width:100%;object-fit:contain;width:auto}
+.lb-cap{text-align:center;color:var(--muted);padding:.8rem 3.5rem;font-size:.95rem}
+.lb button{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text);cursor:pointer;border-radius:2px}
+.lb button:hover{border-color:var(--lime);color:var(--lime)}
+.lb-close{top:1rem;right:1rem}.lb-prev{left:1rem;top:50%;translate:0 -50%}.lb-next{right:1rem;top:50%;translate:0 -50%}
+
+/* Vehicles */
+.vehicle-feature{display:grid;grid-template-columns:1fr 1.25fr;border:1px solid var(--line);background:linear-gradient(120deg,var(--panel),#10140f)}
+.vehicle-feature .info{padding:clamp(1.6rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.vehicle-feature .label{font:700 .75rem/1 var(--head);letter-spacing:.28em;color:var(--lime);text-transform:uppercase}
+.vehicle-feature h3{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+.vehicle-feature .meta{color:var(--muted)}
+.vehicle-feature .meta b{color:var(--text);font-weight:600}
+.vehicle-feature .slot{min-height:340px}
+.v-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:.9rem}
+.v-grid .shot{aspect-ratio:4/3}
+.v-note{margin-top:1.5rem;color:var(--muted);max-width:50rem}
+
+/* SEO guide */
+.guide{background:var(--bg-2)}
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;border:1px solid var(--line);background:var(--line)}
+.guide-card{padding:clamp(1.4rem,3vw,2.2rem);background:var(--bg-2)}
+.guide-card h3{font-size:1.25rem;margin-bottom:.8rem}
+.guide-card p{color:var(--muted)}
+.guide-card a{color:var(--lime);text-underline-offset:.2em}
+.guide-cta{margin-top:2rem}
+.faq-list{display:grid;gap:.7rem;margin-top:2rem}
+.faq-list details{border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.faq-list summary{cursor:pointer;padding:1.1rem 1.25rem;font:700 1rem/1.35 var(--head);letter-spacing:.02em}
+.faq-list summary::marker{color:var(--lime)}
+.faq-list details p{padding:0 1.25rem 1.2rem;color:var(--muted)}
+
+/* Missions */
+.missions{background:var(--bg-2)}
+.terr{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;margin-top:clamp(3rem,6vw,5rem)}
+.terr:nth-of-type(even){grid-template-columns:1fr 1.2fr}
+.terr:nth-of-type(even) .slot{order:2}
+.terr .slot{aspect-ratio:16/10;border:1px solid var(--line)}
+.terr h3{font-size:clamp(1.5rem,3vw,2.2rem);margin:.4rem 0 1rem}
+.terr p{color:#c3c8bb}
+.terr .n{font:700 .8rem/1 var(--mono);color:var(--orange);letter-spacing:.1em}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin-top:3rem}
+.board div{padding:1.6rem;border-right:1px solid var(--line)}
+.board div:last-child{border:0}
+.board h3{font-size:1.05rem;margin:.8rem 0 .5rem}
+.board p{color:var(--muted);font-size:.95rem}
+.board .i{color:var(--lime);width:1.7rem;height:1.7rem}
+
+/* How to play */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;padding:1.8rem 1.5rem;border-top:2px solid var(--olive);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.steps li::before{content:"0" counter(s);font:700 2.2rem/1 var(--mono);color:var(--lime);display:block;margin-bottom:1rem}
+.steps h3{font-size:1.15rem;margin-bottom:.6rem}
+.steps p{color:var(--muted);font-size:.96rem}
+.modes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+kbd{font:700 .95rem/1 var(--mono);min-width:2.6rem;text-align:center;padding:.55rem .7rem;border:1px solid rgba(255,255,255,.25);border-bottom-width:3px;border-radius:4px;background:#1b211a;color:var(--text)}
+.controls{margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.controls:empty{display:none}
+.ctl{display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--line)}
+.ctl .keys{display:flex;gap:.35rem;flex:none}
+
+/* Final CTA */
+.final{position:relative;isolation:isolate;text-align:center;padding:clamp(6rem,14vw,11rem) 0}
+.final .slot{position:absolute;inset:0;z-index:-2}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,rgba(9,12,9,.55),rgba(9,12,9,.92))}
+.final h2{font-size:clamp(2.2rem,7vw,5rem);font-weight:800}
+.final p{max-width:34rem;margin:1.4rem auto 2.4rem;color:#d4d8cd}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem;background:#0a0c0a}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem}
+footer h2{font:700 .8rem/1 var(--head);letter-spacing:.24em;color:var(--lime);margin-bottom:1.1rem}
+footer p{color:var(--muted);font-size:.95rem;max-width:26rem;margin-top:.9rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+footer ul a{color:var(--muted);text-decoration:none;font-size:.95rem}
+footer ul a:hover{color:var(--lime)}
+.copy{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);color:#7c8276;font-size:.85rem}
+
+/* ============ MOTION ============ */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero .wrap>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>*:nth-child(2){animation-delay:.12s}.hero .wrap>*:nth-child(3){animation-delay:.24s}
+.hero .wrap>*:nth-child(4){animation-delay:.36s}.hero .wrap>*:nth-child(5){animation-delay:.48s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px){
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:980px){
+  .burger{display:block}
+  .nav ul{position:fixed;inset:var(--nav-h) 0 auto 0;flex-direction:column;gap:0;background:rgba(13,16,13,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:.5rem 1.25rem 1.5rem;border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s}
+  .nav ul.open{transform:none;opacity:1;visibility:visible}
+  .nav ul a{display:block;padding:1.05rem 0;font-size:.95rem;border-bottom:1px solid var(--line)}
+  .nav-cta{margin-left:auto}
+  .split,.vehicle-feature,.terr,.terr:nth-of-type(even){grid-template-columns:1fr}
+  .terr:nth-of-type(even) .slot{order:0}
+  .vehicle-feature .slot{min-height:240px;order:-1}
+  .board{grid-template-columns:1fr}.board div{border-right:0;border-bottom:1px solid var(--line)}
+  .f-grid{grid-template-columns:1fr 1fr}.f-grid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .logo{font-size:1rem}
+  .nav-cta{padding:.6rem .9rem;font-size:.75rem}
+  .hero{padding-bottom:5rem}
+  .btn{width:100%}.nav .btn{width:auto}
+  .feat-grid,.steps{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(120px,32vw,180px)}
+  .shot:first-child{grid-column:span 2;grid-row:span 2}.shot:nth-child(4){grid-column:span 2}
+  .v-grid{grid-template-columns:1fr}
+  .shot figcaption{opacity:1;transform:none}
+  .f-grid{grid-template-columns:1fr}
+  .scroll-hint{display:none}
+  .guide-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<!--
+  IMAGE MAP – drop your screenshots into an /images folder next to this file using these names.
+  Recommended: 1600x900 (16:9), JPG or WebP, ~200-400 KB each. If you use WebP, change the extension in the matching <img> tag.
+  hero-highland-pass-offroad-gameplay.jpg ...... Hero background (your single best cinematic scene)
+  about-offroad-driving-experience.jpg ......... About section
+  gameplay-01 ... gameplay-06 .................. Gameplay gallery (01 is the large feature tile)
+  vehicle-feature-land-cruiser-70.jpg .......... Featured vehicle
+  vehicle-01 ... vehicle-03 .................... Vehicle gallery
+  terrain-granite-switchbacks.jpg .............. Terrain 01
+  terrain-muddy-river-crossing.jpg ............. Terrain 02
+  terrain-alpine-ridge-climb.jpg ............... Terrain 03
+  final-cta-offroad-adventure.jpg .............. Final call to action background
+  Until a file exists, its slot shows a neutral terrain-toned panel instead of a broken image.
+  Update each alt attribute so it describes exactly what your screenshot shows.
+-->
+<a class="skip" href="#about">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="play-icon" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+    <symbol id="mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
+    <symbol id="activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+    <symbol id="tree" viewBox="0 0 24 24"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></symbol>
+    <symbol id="truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Offroad Wild Terrain – back to top">OFFROAD <span>WILD</span></a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#gameplay">Gameplay</a></li>
+        <li><a href="#vehicles">Vehicles</a></li>
+        <li><a href="#missions">Missions</a></li>
+        <li><a href="#how-to-play">How to Play</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary nav-cta" data-play href="#" rel="noopener"><svg class="i" aria-hidden="true"><use href="#play-icon"/></svg>Play Now</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" aria-labelledby="hero-title" style="padding-top:calc(var(--nav-h) + 3rem)">
+  <figure class="slot" style="margin:0">
+    <img src="images/hero-highland-pass-offroad-gameplay.jpg" width="1920" height="1080" fetchpriority="high" decoding="async"
+         alt="A 4x4 off-road vehicle on a rugged mountain trail in Offroad Wild Terrain – Zuhyre's One">
+  </figure>
+  <div class="wrap">
+    <p class="eyebrow">OFFROAD : WILD TERRAIN – ZUHYRE'S ONE</p>
+    <h1 id="hero-title">OFFROAD DRIVING GAME<small>WILD TERRAIN · ZUHYRE'S ONE</small></h1>
+    <p class="tag">Conquer the wild terrain.</p>
+    <p class="lead">Take control of powerful off-road vehicles, explore challenging landscapes, cross rivers, conquer muddy trails, and experience the thrill of extreme off-road driving.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-lg" data-play href="#" rel="noopener"><svg class="i" aria-hidden="true"><use href="#play-icon"/></svg>Play Game</a>
+      <a class="btn btn-ghost btn-lg" href="#about">Explore Game</a>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#about" aria-label="Scroll to About">Scroll</a>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="wrap split">
+    <figure class="slot reveal" style="margin:0">
+      <img src="images/about-offroad-driving-experience.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+           alt="Driving a 4x4 across rough mountain terrain in the Offroad Wild Terrain driving game">
+    </figure>
+    <div class="about-copy reveal">
+      <p class="kicker">About the game</p>
+      <h2 class="h2" id="about-title">Beyond the roads</h2>
+      <p>OFFROAD : WILD TERRAIN – ZUHYRE'S ONE is a 3D open-world 4x4 offroad driving game that runs right in your browser. It is built around vehicle handling, rough mountain terrain and the slow, careful art of getting a heavy truck where no road goes.</p>
+      <p>Climb granite switchbacks, push through muddy river crossings and work your way along alpine ridges. Pick up wilderness contracts, return to your garage, and head out again in a vehicle that feels like it is fighting the ground underneath it.</p>
+      <ul class="chips" aria-label="Game highlights">
+        <li>Rough terrain</li><li>Vehicle handling</li><li>Exploration</li><li>Driving missions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Game features</p>
+      <h2 class="h2" id="features-title">Built for serious offroad driving</h2>
+      <p>An offroad adventure game focused on terrain, traction and the machines that tackle it.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat reveal"><svg class="i" aria-hidden="true"><use href="#compass"/></svg><h3>Off-Road Driving Experience</h3><p>A 3D open-world 4x4 driving game where the route is yours to read and the terrain decides the pace.</p></article>
+      <article class="feat reveal"><svg class="i" aria-hidden="true"><use href="#mountain"/></svg><h3>Challenging Terrain</h3><p>Granite switchbacks and alpine ridge climbs demand patience, line choice and steady throttle.</p></article>
+      <article class="feat reveal"><svg class="i" aria-hidden="true"><use href="#activity"/></svg><h3>Vehicle Physics</h3><p>Custom suspension physics keep each vehicle reacting honestly to rocks, ruts and slopes.</p></article>
+      <article class="feat reveal"><svg class="i" aria-hidden="true"><use href="#truck"/></svg><h3>Muddy Roads</h3><p>Soft, churned-up trails that reward careful driving and punish a rushed approach.</p></article>
+      <article class="feat reveal"><svg class="i" aria-hidden="true"><use href="#waves"/></svg><h3>River Crossings</h3><p>Muddy river crossings put your vehicle and your nerve to the test.</p></article>
+      <article class="feat reveal"><svg class="i" aria-hidden="true"><use href="#tree"/></svg><h3>Natural Environments</h3><p>Open mountain landscapes to explore, from Highland Pass and beyond.</p></article>
+      <article class="feat reveal"><svg class="i" aria-hidden="true"><use href="#flag"/></svg><h3>Mission-Based Gameplay</h3><p>Take on automated wilderness contracts from the Missions Board and earn Wild Coins.</p></article>
+      <article class="feat reveal"><svg class="i" aria-hidden="true"><use href="#sliders"/></svg><h3>Vehicle Control</h3><p>Select 2H, 4H or 4L transfer-case modes and switch between cockpit and chase cameras.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAMEPLAY ============ -->
+<section class="gameplay" id="gameplay" aria-labelledby="gameplay-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Gameplay</p>
+      <h2 class="h2" id="gameplay-title">See the terrain for yourself</h2>
+      <p>Screenshots straight from the game. Select any image to view it full size.</p>
+    </div>
+    <div class="gallery" id="gallery" data-lightbox-group>
+      <figure class="shot"><div class="slot"><img src="images/gameplay-01-highland-pass-mountain-drive.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Off-road 4x4 driving through Highland Pass in the mountains"></div><button type="button" aria-label="Enlarge screenshot: Highland Pass mountain drive"></button><figcaption>Highland Pass</figcaption></figure>
+      <figure class="shot"><div class="slot"><img src="images/gameplay-02-muddy-trail-driving.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Off-road vehicle driving along a muddy trail"></div><button type="button" aria-label="Enlarge screenshot: muddy trail driving"></button><figcaption>Muddy trail</figcaption></figure>
+      <figure class="shot"><div class="slot"><img src="images/gameplay-03-river-crossing.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="4x4 vehicle crossing a river in the offroad driving game"></div><button type="button" aria-label="Enlarge screenshot: river crossing"></button><figcaption>River crossing</figcaption></figure>
+      <figure class="shot"><div class="slot"><img src="images/gameplay-04-alpine-ridge.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Vehicle climbing an alpine ridge road"></div><button type="button" aria-label="Enlarge screenshot: alpine ridge"></button><figcaption>Alpine ridge</figcaption></figure>
+      <figure class="shot"><div class="slot"><img src="images/gameplay-05-cockpit-camera-view.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Cockpit camera view while off-road driving"></div><button type="button" aria-label="Enlarge screenshot: cockpit camera view"></button><figcaption>Cockpit view</figcaption></figure>
+      <figure class="shot"><div class="slot"><img src="images/gameplay-06-granite-switchbacks.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Granite switchback road in the mountains"></div><button type="button" aria-label="Enlarge screenshot: granite switchbacks"></button><figcaption>Granite switchbacks</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VEHICLES ============ -->
+<section id="vehicles" aria-labelledby="vehicles-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Vehicles</p>
+      <h2 class="h2" id="vehicles-title">Powerful 4x4s, ready for the wild</h2>
+      <p>Build up your fleet in the garage, visit the vehicle shop, and head out in a custom expedition build.</p>
+    </div>
+    <article class="vehicle-feature reveal">
+      <div class="info">
+        <p class="label">Featured vehicle</p>
+        <h3>Toyota Land Cruiser 70 Series</h3>
+        <p class="meta"><b>Utility 4×4</b> · Custom J70 expedition builds, customizable in the garage.</p>
+        <p class="meta">Choose 2H, 4H or 4L transfer-case modes to match the trail in front of you.</p>
+        <div><a class="btn btn-primary" data-play href="#" rel="noopener">Drive it<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+      <div class="slot"><img src="images/vehicle-feature-land-cruiser-70.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Toyota Land Cruiser 70 Series 4x4 expedition build in Offroad Wild Terrain"></div>
+    </article>
+    <div class="v-grid" data-lightbox-group>
+      <figure class="shot"><div class="slot"><img src="images/vehicle-01-offroad-4x4-front.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Front view of an off-road 4x4 vehicle"></div><button type="button" aria-label="Enlarge screenshot: off-road 4x4 front view"></button><figcaption>Front view</figcaption></figure>
+      <figure class="shot"><div class="slot"><img src="images/vehicle-02-expedition-build-side.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Side view of an expedition-built 4x4 truck"></div><button type="button" aria-label="Enlarge screenshot: expedition build side view"></button><figcaption>Expedition build</figcaption></figure>
+      <figure class="shot"><div class="slot"><img src="images/vehicle-03-4x4-on-trail.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="4x4 vehicle on a mountain trail"></div><button type="button" aria-label="Enlarge screenshot: 4x4 on the trail"></button><figcaption>On the trail</figcaption></figure>
+    </div>
+    <p class="v-note reveal">Your fleet lives in the garage. Check the in-game vehicle shop and garage for every vehicle currently available.</p>
+  </div>
+</section>
+
+<!-- ============ MISSIONS & TERRAIN ============ -->
+<section class="missions" id="missions" aria-labelledby="missions-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Missions &amp; terrain</p>
+      <h2 class="h2" id="missions-title">Contracts in the wilderness</h2>
+      <p>Drive to your objective across terrain that never lets you relax. Automated wilderness contracts give every trip a purpose.</p>
+    </div>
+
+    <div class="terr reveal">
+      <figure class="slot" style="margin:0"><img src="images/terrain-granite-switchbacks.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Granite switchback mountain road in the offroad driving game"></figure>
+      <div><span class="n">01</span><h3>Granite switchbacks</h3><p>Tight, rocky climbs where line choice, low-range crawling and a steady hand decide whether you make the next corner.</p></div>
+    </div>
+    <div class="terr reveal">
+      <figure class="slot" style="margin:0"><img src="images/terrain-muddy-river-crossing.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Muddy river crossing in the 4x4 mud driving game"></figure>
+      <div><span class="n">02</span><h3>Muddy river crossings</h3><p>Water, mud and loose ground test traction and suspension. Pick your drive mode, commit to your line and keep moving.</p></div>
+    </div>
+    <div class="terr reveal">
+      <figure class="slot" style="margin:0"><img src="images/terrain-alpine-ridge-climb.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Alpine ridge climb on a mountain offroad trail"></figure>
+      <div><span class="n">03</span><h3>Alpine ridge climbs</h3><p>High mountain routes with open views and little margin for error, the kind of drive that defines Highland Pass.</p></div>
+    </div>
+
+    <div class="board reveal">
+      <div><svg class="i" aria-hidden="true"><use href="#compass"/></svg><h3>Missions Board</h3><p>Browse and accept automated wilderness contracts.</p></div>
+      <div><svg class="i" aria-hidden="true"><use href="#pin"/></svg><h3>World Map</h3><p>Plan your route across the open-world mountain landscape.</p></div>
+      <div><svg class="i" aria-hidden="true"><use href="#flag"/></svg><h3>Wild Coins</h3><p>Complete contracts to earn Wild Coins for your next build.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME GUIDE ============ -->
+<section class="guide" id="game-guide" aria-labelledby="guide-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Field guide</p>
+      <h2 class="h2" id="guide-title">A browser-based offroad driving adventure</h2>
+      <p>Find out what the game offers, how to get started and what to keep in mind when the trail gets rough.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-card reveal">
+        <h3>What is OFFROAD WILD TERRAIN?</h3>
+        <p>OFFROAD : WILD TERRAIN – ZUHYRE'S ONE is a 3D, open-world offroad driving game that runs in a web browser. It combines vehicle handling, mountain exploration and wilderness contracts, so you can set out to explore or follow an objective from the <a href="#missions">Missions Board</a>.</p>
+      </article>
+      <article class="guide-card reveal">
+        <h3>How to play</h3>
+        <p>Start in the home screen, choose a vehicle in the Garage or Vehicle Shop, then select a contract or route. Match 2H, 4H or 4L to the ground and switch between cockpit and chase cameras as you work your way across the map. See the full <a href="#how-to-play">getting-started steps</a>.</p>
+      </article>
+      <article class="guide-card reveal">
+        <h3>Offroad vehicles</h3>
+        <p>The featured vehicle is a Toyota Land Cruiser 70 Series-style utility 4x4 with customizable expedition builds. The Garage and Vehicle Shop show which other vehicles are currently available in your game; the listing here does not assume a fixed fleet.</p>
+      </article>
+      <article class="guide-card reveal">
+        <h3>Terrain and driving challenges</h3>
+        <p>Expect granite switchbacks, muddy trails, river crossings and alpine ridge climbs. Custom suspension physics respond to the ground, while steep slopes and loose surfaces reward measured inputs instead of rushing. Explore the <a href="#missions">terrain and contract details</a>.</p>
+      </article>
+      <article class="guide-card reveal">
+        <h3>Practical offroad driving tips</h3>
+        <p>Look ahead and choose a line before entering a rocky turn or crossing. Use low range for slow, steep sections; approach water and mud deliberately; and change camera view when you need a better read on your wheels and surroundings.</p>
+      </article>
+      <article class="guide-card reveal">
+        <h3>Why play this browser offroad game?</h3>
+        <p>It brings 4x4 trail driving, vehicle setup and mission-led exploration together in one browser-based experience. You can move between the garage, map and wilderness contracts without needing a separate simulator installation. Browse the <a href="#gameplay">gameplay screenshots</a> or jump into the game below.</p>
+      </article>
+    </div>
+    <div class="guide-cta"><a class="btn btn-primary" data-play href="#" rel="noopener"><svg class="i" aria-hidden="true"><use href="#play-icon"/></svg>Play Now</a></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Good to know</p>
+      <h2 class="h2" id="faq-title">Offroad game FAQ</h2>
+      <p>Answers about the game, its browser format and what is currently confirmed on this page.</p>
+    </div>
+    <div class="faq-list">
+      <details class="reveal">
+        <summary>What is the best free online offroad game?</summary>
+        <p>“Best” depends on what you enjoy. If you want browser-based 4x4 driving with mountain trails, vehicle modes and wilderness contracts, OFFROAD : WILD TERRAIN is one option to try. This page does not state its price; check the game page for current access details.</p>
+      </details>
+      <details class="reveal">
+        <summary>Can I play OFFROAD WILD TERRAIN online?</summary>
+        <p>Yes. The game is presented as a browser-based online driving game. Use any Play Now button to open the game page.</p>
+      </details>
+      <details class="reveal">
+        <summary>Is this an offroad driving simulator?</summary>
+        <p>It is a 3D offroad driving game with custom suspension physics, selectable 2H, 4H and 4L modes, and cockpit and chase cameras. “Simulator” describes its driving focus, but this page makes no claim that it replicates every detail of real-world vehicle operation.</p>
+      </details>
+      <details class="reveal">
+        <summary>Can I play the game in my browser?</summary>
+        <p>Yes. OFFROAD : WILD TERRAIN – ZUHYRE'S ONE is designed to run in a modern web browser. Select Play Now to open it.</p>
+      </details>
+      <details class="reveal">
+        <summary>What vehicles are available?</summary>
+        <p>The page features a Toyota Land Cruiser 70 Series-style 4x4. Check the in-game Garage and Vehicle Shop for the current vehicle selection and customization options.</p>
+      </details>
+      <details class="reveal">
+        <summary>Is the game free to play?</summary>
+        <p>Pricing is not specified on this page. Follow Play Now and check the game page for current access or purchase terms.</p>
+      </details>
+      <details class="reveal">
+        <summary>Can I play on mobile devices?</summary>
+        <p>This page adapts to smaller screens, but touch controls and mobile support for the game itself are not confirmed here. Check the game page on your device to verify compatibility.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO PLAY ============ -->
+<section id="how-to-play" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">How to play</p>
+      <h2 class="h2" id="how-title">From garage to trail</h2>
+      <p>The game opens on your home screen. Four steps take you from the garage to the summit.</p>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><h3>Choose your vehicle</h3><p>Open the Garage to select and customize your vehicle, or visit the Vehicle Shop.</p></li>
+      <li class="reveal"><h3>Take a contract</h3><p>Open the Missions Board and pick a wilderness contract, or check the World Map.</p></li>
+      <li class="reveal"><h3>Pick your drive mode</h3><p>Select the transfer-case mode that suits the terrain.<span class="modes" aria-label="Drive modes"><kbd>2H</kbd><kbd>4H</kbd><kbd>4L</kbd></span></p></li>
+      <li class="reveal"><h3>Pick your view</h3><p>Switch between the cockpit and chase cameras to find the view that suits you.</p></li>
+    </ol>
+    <!-- Keyboard / touch / gamepad controls render here once you add them to the CONTROLS list in the script. -->
+    <div class="controls" id="controls" aria-label="Game controls"></div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final" id="play" aria-labelledby="final-title">
+  <figure class="slot" style="margin:0"><img src="images/final-cta-offroad-adventure.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Off-road 4x4 driving through wild mountain terrain"></figure>
+  <div class="wrap reveal">
+    <h2 id="final-title">Ready to conquer the terrain?</h2>
+    <p>Your off-road adventure starts here. Get behind the wheel and explore the wild.</p>
+    <a class="btn btn-primary btn-lg" data-play href="#" rel="noopener"><svg class="i" aria-hidden="true"><use href="#play-icon"/></svg>Play Now</a>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="#home">OFFROAD <span>WILD</span></a>
+        <p>OFFROAD : WILD TERRAIN – ZUHYRE'S ONE is a 3D open-world 4x4 offroad driving game for your browser, with custom suspension physics, mountain terrain and wilderness contracts.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#about">About the game</a></li>
+          <li><a href="#features">Game features</a></li>
+          <li><a href="#gameplay">Gameplay screenshots</a></li>
+          <li><a href="#vehicles">Vehicles</a></li>
+          <li><a href="#missions">Missions &amp; terrain</a></li>
+          <li><a href="#game-guide">Offroad driving guide</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+          <li><a href="#how-to-play">How to play</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Play</h2>
+        <ul><li><a data-play href="#" rel="noopener">Play Offroad Wild Terrain</a></li></ul>
+      </div>
+    </div>
+    <p class="copy" style="max-width:none">© <span id="year">2026</span> OFFROAD : WILD TERRAIN – ZUHYRE'S ONE. All rights reserved.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json" id="ld-faq">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best free online offroad game?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "“Best” depends on what you enjoy. If you want browser-based 4x4 driving with mountain trails, vehicle modes and wilderness contracts, OFFROAD : WILD TERRAIN is one option to try. This page does not state its price; check the game page for current access details."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play OFFROAD WILD TERRAIN online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The game is presented as a browser-based online driving game. Use any Play Now button to open the game page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this an offroad driving simulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a 3D offroad driving game with custom suspension physics, selectable 2H, 4H and 4L modes, and cockpit and chase cameras. “Simulator” describes its driving focus, but this page makes no claim that it replicates every detail of real-world vehicle operation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play the game in my browser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. OFFROAD : WILD TERRAIN – ZUHYRE'S ONE is designed to run in a modern web browser. Select Play Now to open it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What vehicles are available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The page features a Toyota Land Cruiser 70 Series-style 4x4. Check the in-game Garage and Vehicle Shop for the current vehicle selection and customization options."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the game free to play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pricing is not specified on this page. Follow Play Now and check the game page for current access or purchase terms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play on mobile devices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This page adapts to smaller screens, but touch controls and mobile support for the game itself are not confirmed here. Check the game page on your device to verify compatibility."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- ============ LIGHTBOX ============ -->
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="lb-inner">
+    <img id="lb-img" alt="">
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
+  <button class="lb-close" id="lb-close" type="button" aria-label="Close viewer"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+  <button class="lb-prev" id="lb-prev" type="button" aria-label="Previous screenshot"><svg class="i" aria-hidden="true"><use href="#left"/></svg></button>
+  <button class="lb-next" id="lb-next" type="button" aria-label="Next screenshot"><svg class="i" aria-hidden="true"><use href="#right"/></svg></button>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===== CONFIG – the only place the game URL lives ===== */
+  const GAME_URL = "https://offroadwildterrainzuhyresone.vercel.app/";
+
+  /* Add verified controls here, e.g. { keys: ["W"], label: "Accelerate" }. Leave empty to hide the panel. */
+  const CONTROLS = [];
+
+  document.documentElement.classList.add("js");
+
+  /* Game links */
+  document.querySelectorAll("[data-play]").forEach(function (a) {
+    a.href = GAME_URL; a.target = "_blank"; a.rel = "noopener";
+  });
+
+  /* Structured data: add the game URL from the single config */
+  try {
+    var ld = document.getElementById("ld-game");
+    var data = JSON.parse(ld.textContent);
+    data.url = GAME_URL;
+    ld.textContent = JSON.stringify(data);
+  } catch (e) {}
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* Controls panel */
+  var ctl = document.getElementById("controls");
+  CONTROLS.forEach(function (c) {
+    var d = document.createElement("div"); d.className = "ctl";
+    var k = document.createElement("span"); k.className = "keys";
+    c.keys.forEach(function (t) { var e = document.createElement("kbd"); e.textContent = t; k.appendChild(e); });
+    var l = document.createElement("span"); l.textContent = c.label;
+    d.appendChild(k); d.appendChild(l); ctl.appendChild(d);
+  });
+
+  /* Missing screenshots: show the neutral panel instead of a broken image */
+  function markEmpty(img) {
+    var slot = img.closest(".slot"); if (!slot) return;
+    slot.classList.add("is-empty");
+    var shot = img.closest(".shot"); if (shot) shot.classList.add("is-empty");
+    img.remove();
+  }
+  document.querySelectorAll(".slot img").forEach(function (img) {
+    img.addEventListener("error", function () { markEmpty(img); });
+    if (img.complete && img.naturalWidth === 0) markEmpty(img);
+  });
+
+  /* Nav: scrolled state + mobile menu */
+  var nav = document.getElementById("nav"), burger = document.getElementById("burger"), menu = document.getElementById("menu");
+  function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 40); }
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+  function setMenu(open) { menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); }
+  burger.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
+  /* Active nav link + reveal on scroll */
+  if ("IntersectionObserver" in window) {
+    var links = {};
+    menu.querySelectorAll("a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting) {
+          Object.values(links).forEach(function (l) { l.classList.remove("active"); });
+          if (links[en.target.id]) links[en.target.id].classList.add("active");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+
+    var rv = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rv.unobserve(en.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(function (el) { rv.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* Lightbox */
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
+  var items = [], idx = 0, opener = null;
+  document.querySelectorAll("[data-lightbox-group] .shot").forEach(function (f) { items.push(f); });
+  function show(i) {
+    idx = (i + items.length) % items.length;
+    var f = items[idx], img = f.querySelector("img");
+    if (!img) return;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = img.alt;
+  }
+  items.forEach(function (f, i) {
+    var b = f.querySelector("button");
+    b.addEventListener("click", function () {
+      if (f.classList.contains("is-empty")) return;
+      opener = b; show(i);
+      if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+    });
+  });
+  function step(d) {
+    for (var n = 1; n <= items.length; n++) {
+      var j = (idx + d * n + items.length * n) % items.length;
+      if (!items[j].classList.contains("is-empty")) { show(j); return; }
+    }
+  }
+  function close() { if (lb.close) lb.close(); else lb.removeAttribute("open"); if (opener) opener.focus(); }
+  document.getElementById("lb-close").addEventListener("click", close);
+  document.getElementById("lb-prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("lb-next").addEventListener("click", function () { step(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  lb.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+})();
+</script>
+</body>
+</html>
